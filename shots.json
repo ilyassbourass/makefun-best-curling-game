@@ -1,0 +1,5 @@
+[
+  { "name": "1-sweep.jpg", "query": "?shot=sweep&seed=30", "note": "Second end, player's hammer: the last stone is swept through the house with the brush trail behind it, both teams' stones in the rings, end, hammer and score on the board" },
+  { "name": "2-aim.jpg", "query": "?shot=play&seed=1", "note": "Aiming a draw: dashed curl preview out of the delivery line, ghost stone on the lane and the power meter charged to draw weight" },
+  { "name": "3-end.jpg", "query": "?shot=end&seed=30", "note": "Full time: the final card shows the score, the end-by-end line and the house still behind it" }
+]
