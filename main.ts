@@ -39,10 +39,12 @@ const caps: DossierCaps = {
   game_path_max_bytes: 1000,
 };
 try {
-  writeFileSync(
-    join(out, 'dossier.json'),
-    buildDossier(out, caps),
-  );
+  const dossier = buildDossier(out, caps);
+  writeFileSync(join(out, 'dossier.json'), dossier);
+  // Hand-in summary for Polar House Curling: what reached the output directory, in bytes,
+  // so a local run shows the dossier and the screenshots it packs before submitting.
+  const shots = readdirSync(join(out, 'screenshots')).filter((name) => /\.(jpe?g|png)$/i.test(name));
+  console.log(`Polar House Curling handed in: ${Buffer.byteLength(dossier, 'utf8')} dossier bytes and ${shots.length} screenshots in ${out}`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
